@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML Scraper - Extrator de HTML</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔍 HTML Scraper</h1>
+            <p class="subtitle">Extraia o código HTML de qualquer site</p>
+        </header>
+
+        <main>
+            <div class="input-section">
+                <form id="extractForm">
+                    <div class="input-group">
+                        <input
+                            type="text"
+                            id="urlInput"
+                            placeholder="https://exemplo.com.br"
+                            required
+                        >
+                        <button type="submit" id="extractBtn">
+                            <span class="btn-text">Extrair HTML</span>
+                            <span class="loader" style="display: none;">⏳</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <div id="error" class="error" style="display: none;"></div>
+
+            <div id="result" class="result" style="display: none;">
+                <div class="result-header">
+                    <h2>HTML Extraído</h2>
+                    <div class="result-info">
+                        <span id="urlDisplay"></span>
+                        <span id="sizeDisplay"></span>
+                    </div>
+                </div>
+
+                <div class="actions">
+                    <button id="copyBtn" class="btn-secondary">
+                        📋 Copiar HTML
+                    </button>
+                    <button id="downloadBtn" class="btn-secondary">
+                        💾 Download HTML
+                    </button>
+                </div>
+
+                <div class="code-container">
+                    <pre><code id="htmlOutput"></code></pre>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>Desenvolvido para facilitar a extração de HTML de sites</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
