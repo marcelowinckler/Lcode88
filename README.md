@@ -1,6 +1,6 @@
 # 🔍 HTML Scraper SaaS
 
-Um SaaS simples e eficiente para extrair o código HTML completo de qualquer site.
+Um SaaS simples e eficiente para extrair o código HTML completo de qualquer site, desenvolvido com Python e Flask.
 
 ## ✨ Funcionalidades
 
@@ -9,26 +9,51 @@ Um SaaS simples e eficiente para extrair o código HTML completo de qualquer sit
 - 💾 Fazer download do HTML extraído
 - 🎨 Interface moderna e responsiva
 - ⚡ Rápido e fácil de usar
+- 🐍 Backend robusto em Python
 
-## 🚀 Como Usar
+## 🚀 Como Rodar
+
+### Pré-requisitos
+
+- Python 3.8 ou superior instalado
+- pip (gerenciador de pacotes Python)
 
 ### Instalação
 
 1. Clone o repositório ou baixe os arquivos
 
-2. Instale as dependências:
+2. Crie um ambiente virtual (recomendado):
 ```bash
-npm install
+python -m venv venv
 ```
 
-3. Inicie o servidor:
+3. Ative o ambiente virtual:
+
+**Linux/Mac:**
 ```bash
-npm start
+source venv/bin/activate
 ```
 
-4. Abra seu navegador em:
+**Windows:**
+```bash
+venv\Scripts\activate
 ```
-http://localhost:3000
+
+4. Instale as dependências:
+```bash
+pip install -r requirements.txt
+```
+
+### Executar a Aplicação
+
+1. Inicie o servidor Flask:
+```bash
+python app.py
+```
+
+2. Abra seu navegador em:
+```
+http://localhost:5000
 ```
 
 ### Usando a Aplicação
@@ -42,29 +67,48 @@ http://localhost:3000
 
 ## 🛠️ Tecnologias
 
-- **Backend**: Node.js + Express
+- **Backend**: Python 3 + Flask
 - **Frontend**: HTML5, CSS3, JavaScript vanilla
-- **Dependências**:
-  - express: Framework web
-  - cors: Habilitar CORS
-  - node-fetch: Fazer requisições HTTP
+- **Bibliotecas Python**:
+  - Flask: Framework web minimalista
+  - Requests: Biblioteca para fazer requisições HTTP
 
 ## 📁 Estrutura do Projeto
 
 ```
 html-scraper-saas/
-├── server.js           # Servidor backend
-├── package.json        # Dependências e scripts
-├── public/
-│   ├── index.html     # Página principal
-│   ├── styles.css     # Estilos
-│   └── app.js         # Lógica do frontend
-└── README.md          # Este arquivo
+├── app.py              # Aplicação Flask (backend)
+├── requirements.txt    # Dependências Python
+├── .gitignore         # Arquivos ignorados pelo git
+├── README.md          # Este arquivo
+└── public/
+    ├── index.html     # Página principal
+    ├── styles.css     # Estilos CSS
+    └── app.js         # Lógica JavaScript do frontend
+```
+
+## 🔧 Desenvolvimento
+
+### Modo Debug
+
+O servidor já está configurado para rodar em modo debug. Para desabilitar, edite `app.py`:
+
+```python
+app.run(host='0.0.0.0', port=port, debug=False)
+```
+
+### Variáveis de Ambiente
+
+Você pode definir a porta através da variável de ambiente `PORT`:
+
+```bash
+PORT=8080 python app.py
 ```
 
 ## 🔒 Considerações de Segurança
 
 - O sistema valida URLs antes de fazer requisições
+- Timeout de 10 segundos para evitar travamentos
 - Use com responsabilidade e respeite os termos de serviço dos sites
 - Ideal para desenvolvimento e aprendizado
 
@@ -78,6 +122,27 @@ Contribuições são bem-vindas! Sinta-se à vontade para abrir issues e pull re
 
 ## ⚠️ Avisos
 
-- Alguns sites podem bloquear scraping
+- Alguns sites podem bloquear scraping ou retornar conteúdo diferente
 - Respeite os robots.txt e termos de serviço dos sites
 - Use apenas para fins educacionais e legítimos
+- Não utilize para atividades maliciosas ou não autorizadas
+
+## 🐛 Solução de Problemas
+
+### Erro ao instalar dependências
+
+Se tiver problemas ao instalar as dependências, atualize o pip:
+```bash
+pip install --upgrade pip
+```
+
+### Porta já em uso
+
+Se a porta 5000 já estiver em uso, defina outra porta:
+```bash
+PORT=8080 python app.py
+```
+
+### Erro de CORS
+
+O Flask já está configurado para servir arquivos estáticos corretamente. Se encontrar problemas de CORS, verifique se está acessando através de `localhost` e não do sistema de arquivos.
